@@ -59,39 +59,6 @@ Android 官方 SDK 的 `aapt2` / `zipalign` 只提供 x86_64 版本。如果在 
 android.aapt2FromMavenOverride=/path/to/arm64/build-tools/aapt2
 ```
 
-普通 x86_64 电脑不需要这一行。
-
-### 签名
-
-仓库附带自签名发布密钥：
-
-- Keystore：`keystore/moyue-release.jks`
-- Alias：`moyue`
-- 密码：见 `keystore/keystore.properties`
-
-正式公开源码前请删除或替换这个密钥。后续升级安装必须使用同一签名。
-
-## 源码结构
-
-```text
-app/src/main/java/com/moyue/reader/
-├── MainActivity.kt             入口
-├── MoyueApp.kt                 Application，初始化 PDFBox
-├── data/                       模型、SQLite、设置、书库仓库
-├── format/                     EPUB/PDF/TXT/MOBI/FB2/DOCX/CBZ/CBR 等解析
-├── ui/                         书柜、检索、设置、阅读器、PDF 视图
-│   └── theme/                  Material3 主题
-└── util/                       文件工具
-app/src/test/                   格式解析单元测试与样本
-```
-
-## 测试
-
-```bash
-./gradlew :app:testDebugUnitTest
-```
-
-当前覆盖 EPUB（元数据/目录/封面/图片/内链）、GBK TXT、MOBI（PalmDOC 未压缩/PalmDOC 解压路径）、FB2、DOCX、CBZ。样本位于 `app/src/test/resources/samples/`。
 
 ## 已知限制
 
